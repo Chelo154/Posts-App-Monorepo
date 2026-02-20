@@ -1,0 +1,35 @@
+@startuml
+
+Entity Account{
+  *email <<PK>>
+  *password()
+}
+
+Entity User{
+  *username <<PK>>
+  *name: string
+  *surname: string
+  *country: string
+}
+
+Entity Post{
+  *id <<PK>>
+  *content: string
+  *author: <<FK>>
+  *replies: <<FK>>
+  *quotes: <<FK>>
+}
+
+Entity Like{
+  *username <<FK>>
+  *postId <<FK>>
+}
+
+Account ||--|| User
+User ||--o{ Post
+Post ||--o{ Post 
+Post ||--o{ Post 
+
+User ||--o{ Like
+Post ||--o{ Like
+@enduml

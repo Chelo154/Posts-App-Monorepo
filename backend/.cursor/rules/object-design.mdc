@@ -1,0 +1,5 @@
+This rules applies on how to develop the object design:
+
+
+1. Always follow Alan Kay's OOP principles, try to focus on proper encasuplation and avoid unnecesary setters.
+2. I prefer a bit of redundancy if this has to be solved using message collaboration. For example (if user likes a post, then service tells user to like a post and then user tells post that he wants to store a like and then post creates the like).

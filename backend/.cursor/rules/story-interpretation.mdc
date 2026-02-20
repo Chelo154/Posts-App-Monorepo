@@ -1,0 +1,6 @@
+This rules applies when you habe to reed a user story markdown file.
+
+The file will have some structures:
+1. **Short description**: Using the structure As a ___ I want ___ So that ___ will add some general context of the task needed.
+2. **Description**: Some additional technical details or implementations, probably some references to diagrams will be included.
+3. **Acceptance Criteria**: Some scenarios written like (Given, When, Then), these acceptance criteria has to be met writing the neccesary test cases that confirm them.

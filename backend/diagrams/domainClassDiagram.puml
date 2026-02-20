@@ -1,0 +1,89 @@
+@startuml
+
+class Account{
+  - email: Email
+  - password: Password
+
+  ==Public Methods==
+  + validate_credentials(email,password)
+}
+
+'Value Object
+class Email{
+  - value: str
+
+  ==Public Methods==
+  ' Given a string, checks if email matches
+  + matches(value: str)
+
+  __Private methods__
+  'For using during __init__, validates using regex that an Email is valid.
+  - assert_valid_email(value: str)
+}
+
+'Value Object
+class Password{
+  - value: str
+
+  ..Constructor..
+  'By default all new password are not hashed, so they have to use Argon2ID for hashing.
+  'already_hashed flag is set for objects instantiated from Database resources (they have already the hashed password.)
+  __init(value: str,*,already_hashed: boolean=False)
+  'Uses Argon2ID to determine if the plain_password string matches.
+  - matches(plain_password: str) -> boolean
+}
+
+abstract class Session{
+  - token: str
+
+  ..Constructor..
+  __init__(account: Account)
+
+  __ Private Methods__
+  ' This will be used on the constructor.
+  - {abstract} generate_token()
+}
+
+class JWTSession{
+}
+
+class User{
+  - username: str
+  - name: str
+  - surname: str
+  - country: str
+  - posts: list[str]
+
+  == Public Methods ==
+  'Returns a Like to a specific Post
+  + likes(post: Post) -> Like
+  'Creates a Post
+  + post() -> Post
+}
+
+class Post{
+  - id: str
+  - content: str
+  - author: User
+  - replies: Optional[Post]
+  - quotes: Optional[Post]
+  - likes: list[Like]
+
+  == Public Methods ==
+  'Creates and returns a Like of a specific author.
+  + liked_by(author: Author) -> Like
+}
+
+class Like{
+  - liked_by: Author
+  - likes: Post
+}
+
+Session <|-- JWTSession
+User "1" -- "1" Account: has
+
+Post "n" o-- "1" User: posts
+Post "0..1" -- "n" Post: quotes
+Post "0..1" -- "n" Post: reply
+Like "n" *-- "1" Post: has
+@enduml

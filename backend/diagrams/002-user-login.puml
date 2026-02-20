@@ -1,0 +1,21 @@
+@startuml
+'Controller means the route definition of FastAPI
+
+Controller -> AuthService: login(email,password)
+AuthService --> AccountsRepository: findByEmail(email)
+
+alt account != null
+
+   AuthService --> Account: validate_credentials(email,password)
+
+   alt valid credentials:
+
+       AuthService --> Session: new()
+       note right: This is the JWT Session instantiation.
+
+       Session --> Session: generate_session()
+       note right: This is pure polymorphism.
+
+       Session --> AuthService: token
+
+@enduml

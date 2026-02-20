@@ -1,0 +1,45 @@
+@startuml
+
+left to right direction
+
+package "domain" {
+  package "entities" {
+    ' Here will go domain entity classes
+  }
+  package "valueobjects" {
+    ' Here will go value objects.
+  }
+  package "exceptions" {
+    ' Here will go domain based exceptions.
+  }
+}
+
+package "app" {
+  package "interface" {
+    ' Basically Interfaces used for interacting with 3rd party services.
+  }
+  package "request" {
+    ' Here will go all TypedDicts of requests.
+  }
+  package "response" {
+    ' Here will go all TypedDicts of responses.
+  }
+  package "service" {
+    ' Here will go all service classes.
+  }
+  package "exceptions" {
+    ' Here will go all app based exceptions.
+  }
+  package "routes" {
+    ' Here will go all FastAPI routes needed.
+  }
+}
+
+package "infra" {
+  ' Here will go third party library implementations (Like databases or externalLibraries that we want to use)
+}
+
+domain "1" <-- "1" app: uses
+app "1" <-- "1" infra: adapts to
+infra "1" --> "1" domain: uses
+@enduml

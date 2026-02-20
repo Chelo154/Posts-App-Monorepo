@@ -1,0 +1,7 @@
+This rules applies when designing objects under the service layer:
+
+1. Check the services needed under ../../documents/project-description.md
+2. All services must seggregate repositories using interfaces.
+3. All services must use dependency injection for working with repositories.
+4. All requests and response must be TypeDict for proper but withouth compromising the domain.
+

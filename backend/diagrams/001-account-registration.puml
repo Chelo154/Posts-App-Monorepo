@@ -1,0 +1,18 @@
+@startuml
+'Controller means the route definition of FastAPi
+autonumber "<b>[000]"
+
+Controller -> AuthService: register(email,password,username,name,surname,country)
+AuthService --> AccountsRepository: findByEmail(email)
+AuthService --> UserRepository: findByUsername(username)
+
+alt email and username does not exists
+    AuthService --> Account: new(email,password,username,name,surname,country)
+    Account --> Email: new(email)
+    Account --> Password: new(password)
+    Account --> User: new(username, name, surname, country)
+    AuthService --> AccountsRepository: save(account)
+    AuthService --> UserRepository: save(account)
+end
+
+@enduml
