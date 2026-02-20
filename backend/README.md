@@ -2,23 +2,24 @@
 
 A Twitter-like demo application built with **FastAPI** and **Python 3.13+**.
 
+## Requirements
+2. [uv](https://docs.astral.sh/uv/#installation)
+
+
+
 ## Setup
 
-### 1. Create and activate the virtual environment
+### 1. Clone this repo
+
+
+### 2. Install Python Version and Install dependencies.
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -e ".[dev]"
+uv python install
+uv sync
 ```
 
-If the `.venv` already exists, just activate it:
-
-```bash
-source .venv/bin/activate
-```
-
-### 2. Configure environment variables
+### 3. Configure environment variables
 
 ```bash
 cp .env.sample .env
@@ -26,10 +27,10 @@ cp .env.sample .env
 
 Edit `.env` and set a value for `JWT_SECRET_KEY` (required). The `DB_TYPE` defaults to `memory`, which needs no external services.
 
-### 3. Run the app
+### 4. Run the app
 
 ```bash
-uvicorn main:app --reload --app-dir src
+uv run uvicorn main:app --reload --app-dir src
 ```
 
 The server starts at `http://127.0.0.1:8000`. Interactive API docs are available at `http://127.0.0.1:8000/docs`.
@@ -59,5 +60,5 @@ docker compose up localstack -d
 ## Running tests
 
 ```bash
-pytest
+uv run pytest
 ```
