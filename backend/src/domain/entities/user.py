@@ -44,3 +44,9 @@ class User:
         from domain.entities.post import Post
 
         return Post(content=content, author=self, replies_to=replies_to, quotes=quotes)
+
+
+    def __eq__(self, other: object) -> bool:
+        if not isinstance(other, User):
+            return NotImplemented
+        return self.username == other.username

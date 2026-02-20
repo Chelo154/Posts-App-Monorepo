@@ -27,6 +27,10 @@ class Post:
         if not content or not content.strip():
             raise InvalidPostError("content cannot be empty")
 
+
+    def belongs_to(self, author: User) -> bool:
+        return self._author == author
+
     @property
     def id(self) -> str:
         return self._id
@@ -38,6 +42,10 @@ class Post:
     @property
     def author(self) -> User:
         return self._author
+
+    @property
+    def author_username(self) -> str:
+        return self._author.username
 
     @property
     def replies_to(self) -> Post | None:

@@ -69,7 +69,7 @@ class PostAppService:
         if post is None:
             raise PostNotFoundError(post_id)
 
-        if post.author.username != user.username:
+        if not post.belongs_to(user):
             raise UnauthorizedError()
 
         self._post_repository.delete(post_id)
@@ -100,13 +100,13 @@ class PostAppService:
         self._post_repository.save(post)
 
         return CreatePostResponse(
-            id=post.id, content=post.content, author=post.author.username
+            id=post.id, content=post.content, author=post.author_username
         )
 
     def get_latest_posts(self, limit: int = 20) -> LatestPostsResponse:
         posts = self._post_repository.find_latest(limit)
         items = [
-            LatestPostItem(id=p.id, content=p.content, author=p.author.username)
+            LatestPostItem(id=p.id, content=p.content, author=p.author_username)
             for p in posts
         ]
         return LatestPostsResponse(posts=items)
@@ -118,14 +118,14 @@ class PostAppService:
 
         reply_posts = self._post_repository.find_replies(post_id)
         replies = [
-            ReplyItem(id=r.id, content=r.content, author=r.author.username)
+            ReplyItem(id=r.id, content=r.content, author=r.author_username)
             for r in reply_posts
         ]
 
         return PostDetailResponse(
             id=post.id,
             content=post.content,
-            author=post.author.username,
+            author=post.author_username,
             replies_to=post.replies_to.id if post.replies_to else None,
             quotes=post.quotes.id if post.quotes else None,
             replies=replies,
